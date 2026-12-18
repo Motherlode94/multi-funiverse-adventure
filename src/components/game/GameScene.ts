@@ -8,6 +8,11 @@ export class GameScene {
   private renderer: THREE.WebGLRenderer;
   private player: PlayerModel;
   private controls: PlayerControls;
+  private frame = 0;
+  private stopped = false;
+  // What the page listens to (for instance 'updatePlayersAlive'). Nothing is emitted yet for the
+  // number of players: this scene has no opponents so far.
+  private listeners = new Map<string, Set<(value: number) => void>>();
 
   constructor(container: HTMLDivElement) {
     // Scene
@@ -104,8 +109,22 @@ export class GameScene {
     this.renderer.setSize(window.innerWidth, window.innerHeight);
   };
 
+  public on(event: string, listener: (value: number) => void): void {
+    if (!this.listeners.has(event)) this.listeners.set(event, new Set());
+    this.listeners.get(event)!.add(listener);
+  }
+
+  public off(event: string, listener: (value: number) => void): void {
+    this.listeners.get(event)?.delete(listener);
+  }
+
+  protected emit(event: string, value: number): void {
+    this.listeners.get(event)?.forEach((listener) => listener(value));
+  }
+
   public animate = (): void => {
-    requestAnimationFrame(this.animate);
+    if (this.stopped) return;
+    this.frame = requestAnimationFrame(this.animate);
 
     // Update player movement
     this.controls.update(this.player.group, this.camera);
@@ -119,6 +138,11 @@ export class GameScene {
   };
 
   public cleanup(): void {
+    // Stop the loop first: it must not draw a scene that is being disposed.
+    this.stopped = true;
+    cancelAnimationFrame(this.frame);
+    this.listeners.clear();
+    this.renderer.domElement.remove();
     this.controls.cleanup();
     window.removeEventListener('resize', this.handleResize);
 

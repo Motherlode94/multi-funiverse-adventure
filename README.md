@@ -1,69 +1,38 @@
-# Welcome to your Lovable project
+# Multi Game Arena
 
-## Project info
+Un prototype de plateforme de jeux d'action en 3D dans le navigateur : un menu et deux scènes jouables. Version 0.1.0.
 
-**URL**: https://lovable.dev/projects/883484a4-430b-4e34-9f9a-def508e5c245
+Construit avec Vite, React, TypeScript, three.js, Tailwind et shadcn/ui. Le projet a été créé avec Lovable ([page du projet](https://lovable.dev/projects/883484a4-430b-4e34-9f9a-def508e5c245)) et peut y être modifié comme en local.
 
-## How can I edit this code?
-
-There are several ways of editing your application.
-
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/883484a4-430b-4e34-9f9a-def508e5c245) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+## Lancer
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+npm install
+npm run dev        # serveur de développement
+npm run build      # site à publier, dans dist/
 ```
 
-**Edit a file directly in GitHub**
+## Vérifier une modification
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+```sh
+npm run lint
+npm run typecheck      # vérifie les types : la construction seule ne les vérifie pas
+npm run build
+npm run test:browser   # ouvre le site construit dans un navigateur (demande Playwright)
+```
 
-**Use GitHub Codespaces**
+L'essai navigateur ouvre le menu, lance chaque jeu disponible, revient au menu et ouvre une adresse de jeu directement. Il prouve que les scènes démarrent sans erreur, pas qu'un jeu se joue ou se gagne.
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## État des modes
 
-## What technologies are used for this project?
+| Mode | État |
+| --- | --- |
+| Mode Survie | Une scène 3D avec un personnage contrôlable. Le score est un compteur d'exemple, sans règle de jeu. |
+| Battle Royale | Une scène 3D avec un personnage contrôlable. **Il n'y a pas encore d'adversaires** : « Joueurs restants » reste à 100. |
+| Team Deathmatch, Course | Annoncés « Bientôt disponible » dans le menu ; rien n'existe encore. |
 
-This project is built with .
+## Limites connues
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/883484a4-430b-4e34-9f9a-def508e5c245) and click on Share -> Publish.
-
-## I want to use a custom domain - is that possible?
-
-We don't support custom domains (yet). If you want to deploy your project under your own domain then we recommend using Netlify. Visit our docs for more details: [Custom domains](https://docs.lovable.dev/tips-tricks/custom-domain/)
+- Aucun test des règles de jeu : il n'y a pas encore de règles.
+- La page charge un script de Lovable (`cdn.gpteng.co/gptengineer.js`, utile à l'édition dans Lovable) et une police depuis Google Fonts. Il n'y a donc pas de politique de sécurité (CSP) stricte pour l'instant.
+- Le déplacement écrit chaque touche dans la console du navigateur.

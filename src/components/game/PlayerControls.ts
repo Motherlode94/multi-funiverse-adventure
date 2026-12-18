@@ -14,11 +14,16 @@ export class PlayerControls {
     window.addEventListener('keydown', this.handleKeyDown);
     window.addEventListener('keyup', this.handleKeyUp);
     window.addEventListener('mousemove', this.handleMouseMove);
-    // Lock the pointer when clicking in the game
-    document.addEventListener('click', () => {
-      document.body.requestPointerLock();
-    });
+    document.addEventListener('click', this.handleClick);
   }
+
+  // Lock the pointer when clicking in the game view itself. A click on a button of the page
+  // (back to the menu, for instance) must stay an ordinary click, with a visible pointer.
+  private handleClick = (event: MouseEvent) => {
+    if (event.target instanceof HTMLCanvasElement) {
+      document.body.requestPointerLock();
+    }
+  };
 
   private handleKeyDown = (event: KeyboardEvent) => {
     console.log('Key pressed:', event.key.toLowerCase());
@@ -90,6 +95,8 @@ export class PlayerControls {
   }
 
   public cleanup(): void {
+    // Leaving the game gives the pointer back and stops listening to clicks.
+    document.removeEventListener('click', this.handleClick);
     window.removeEventListener('keydown', this.handleKeyDown);
     window.removeEventListener('keyup', this.handleKeyUp);
     window.removeEventListener('mousemove', this.handleMouseMove);
