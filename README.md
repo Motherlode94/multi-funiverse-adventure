@@ -36,3 +36,9 @@ L'essai navigateur ouvre le menu, lance chaque jeu disponible, revient au menu e
 - Aucun test des règles de jeu : il n'y a pas encore de règles.
 - La page charge un script de Lovable (`cdn.gpteng.co/gptengineer.js`, utile à l'édition dans Lovable) et une police depuis Google Fonts. Il n'y a donc pas de politique de sécurité (CSP) stricte pour l'instant.
 - Le déplacement écrit chaque touche dans la console du navigateur.
+
+## Sécurité — version 0.1.1
+
+- `public/_headers` ajoute une politique de sécurité : seul le code du site s'exécute, sans script en ligne. Une exception est conservée et nommée : le script de l'éditeur Lovable (`cdn.gpteng.co`), que `index.html` charge depuis l'origine du projet. Le retirer est une décision du propriétaire.
+- La police Rajdhani n'est plus chargée depuis Google Fonts : elle est dans `public/fonts/` (licence SIL OFL, paquet npm `@fontsource/rajdhani` 5.3.1).
+- `npm run test:browser` sert désormais le site sous cette politique et échoue si elle bloque quelque chose.

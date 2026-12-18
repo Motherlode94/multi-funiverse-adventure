@@ -23,6 +23,7 @@ Les quatre doivent passer. `npm run build` ne vérifie pas les types : une méth
 - Modifier à la main les composants générés de `src/components/ui/` au-delà d'une correction : ils viennent de shadcn/ui.
 - Ajouter un modèle, un son ou une image sans en avoir les droits (WL-REPO-004) ; charger une ressource de plus depuis un autre site (WL-WEB-004).
 - Mettre une clé ou un secret dans le code du navigateur.
+- Ajouter un script, une police ou une ressource d'un autre site : `public/_headers` n'autorise que ce site, et le seul script extérieur est celui de l'éditeur Lovable, déjà présent (WL-WEB-004). Une police se range dans `public/fonts/` avec sa licence.
 
 ## Autorisations
 
