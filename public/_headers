@@ -1,0 +1,7 @@
+# Seul le code de ce site s'exécute, à une exception près : le script de l'éditeur Lovable (cdn.gpteng.co),
+# que index.html charge depuis l'origine du projet. La police Rajdhani est servie par ce site (public/fonts).
+# 'unsafe-inline' ne concerne que les styles (les composants d'interface en écrivent).
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://cdn.gpteng.co; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' blob: data:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
